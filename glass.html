@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Palindrome Checker</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial;
+            background: linear-gradient(135deg, #6a11cb, #2575fc);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .card {
+            background: rgba(255,255,255,0.1);
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(15px);
+            color: #fff;
+            width: 350px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+        input {
+            width: 90%;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            margin: 10px 0;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #fff;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        #result {
+            margin-top: 20px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Palindrome Checker</h2>
+
+    <input type="text" id="value" placeholder="Enter text or number">
+
+    <button onclick="checkPalindrome()">Check</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+function checkPalindrome() {
+    let val = document.getElementById("value").value;
+
+    fetch(`http://127.0.0.1:8000/palindrome?input=${val}`)
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById("result").innerText = data.result;
+    });
+}
+</script>
+
+</body>
+</html>
